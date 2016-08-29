@@ -2,3 +2,24 @@ The purpose of this page is to outline the structure and implementation goals of
 
 ## General Structure
 The idea would be to have a core module that performs the basic tasks necessary to sustain interaction with one or many IRC servers and channels and expose state and input to dynamically loaded client modules that transform this domain into relevant output. A plugin module would need to expose a set of lifecycle callbacks with predictable names that may be invoked after dynamic loading by the core application (Note: this requires the `#[no_mangle]` flag). 
+
+## Module Loading
+The core application would scan a predictable (or configurable) directory location for "plugin modules" which are platform-specific dynamic libraries matching the aforementioned structure. Each plugin module should be loaded sequentially and registered by name with the internal plugin registry. This allows the application, and other plugins, to access functionality in a given plugin by name. 
+
+## Module Configuration
+The application should support extensible configuration of both core functionality and that of plugins loaded after startup. The widely adopted TOML configuration language should allow for this. An example configuration file may look like this:
+
+```toml
+[core]
+retries=5
+reconnect=true
+
+[[core.server]]
+name="freenode"
+host="irc.freenode.net"
+port=6697
+
+[plugin.wiki]
+some_config="This is a config."
+some_int=234
+```
