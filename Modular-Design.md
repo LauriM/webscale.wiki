@@ -1,5 +1,3 @@
-# Modular Design
-
 The purpose of this page is to outline the structure and implementation goals of a modular plugin system for the Webscale IRC bot. By allowing for dynamic module loading and unloading, we can support rapid development of a wide range of features without constant release and recompilation of the core application. 
 
 ## General Structure
