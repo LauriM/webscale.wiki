@@ -3,7 +3,6 @@ The purpose of this page is to outline the structure and implementation goals of
 ## General Structure
 The idea would be to have a core module that performs the basic tasks necessary to sustain interaction with one or many IRC servers and channels and expose state and input to dynamically loaded client modules that transform this domain into relevant output. A plugin module would need to expose a set of lifecycle callbacks with predictable names that may be invoked after dynamic loading by the core application [NOTE: this requires the `#[no_mangle]` flag].
 
-## Module Loading
 The core application would scan a predictable (or configurable) directory location for "plugin modules" which are platform-specific dynamic libraries matching the aforementioned structure. Each plugin module should be loaded sequentially and registered by name with the internal plugin registry. This allows the application, and other plugins, to access functionality in a given plugin by name. Module loading occurs in the following phases:
 
 1. Scan and Index
