@@ -11,6 +11,7 @@ The goal of this step is to index all of the available plugin modules and attemp
 
     * Scan the location for a platform-specific dynamic library file. If one is found, proceed to the next step. If many are found, accept the first value in the set. If none are found, add `{ _path_, Err(_reason_) }` to the plugin registry index where _reason_ is a proper `Error` describing why the plugin loading failed.
     * Attempt to load the dynamic library using [libloading](http://nagisa.github.io/rust_libloading/libloading/index.html) and retrieve plugin description from the `description` callback defined therein. This description function should return a `PluginDescription` object defining the plugin name, version and the location of its initialization function [NOTE: It may be useful to include other debug information here, as well].
+    * Once the plugin module has been loaded and we have a reference to the plugin description, we can call the plugin module's `init` function passing a `Toml::Table` object representing the local configuration table of the plugin.
 
 ## Module Configuration
 The application should support extensible configuration of both core functionality and that of plugins loaded after startup. The widely adopted TOML configuration language should allow for this. An example configuration file may look like this:
