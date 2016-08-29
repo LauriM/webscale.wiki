@@ -6,7 +6,19 @@ The idea would be to have a core module that performs the basic tasks necessary 
 ## Module Loading
 The core application would scan a predictable (or configurable) directory location for "plugin modules" which are platform-specific dynamic libraries matching the aforementioned structure. Each plugin module should be loaded sequentially and registered by name with the internal plugin registry. This allows the application, and other plugins, to access functionality in a given plugin by name. Module loading occurs in the following phases:
 
+1. Scan and Index
+The goal of this step is to index all of the available plugin modules and attempt to load them into the plugin registry. The plugin registry will maintain a map of `String => Result<String, Error>`. To begin, we scan all of the subdirectories of the configured `core.plugins.directory` location and for each of these directories we do the following:
 
+    * Scan the location for a platform-specific dynamic library file. If one is found, proceed to the next step. If many are found, accept the first value in the set. If none are found, add `{ _path_, Err(_reason_) }` to the plugin registry index where _reason_ is a proper `Error` describing why the plugin loading failed.
+    * 
+
+
+```rust
+enum PluginStatus {
+    Loaded(String),
+    Failed(Error)
+}
+```
 
 ## Module Configuration
 The application should support extensible configuration of both core functionality and that of plugins loaded after startup. The widely adopted TOML configuration language should allow for this. An example configuration file may look like this:
