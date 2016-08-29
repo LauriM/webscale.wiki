@@ -14,6 +14,11 @@ The core application would scan a predictable (or configurable) directory locati
 
 * Our final step is to associate this `Plugin` object by name in the plugin registry for easy retrieval and dynamic dispatch. An entry in this data structure takes the form `{ _name_, Plugin }`. We must also set the status of the plugin loading process in our registry index by adding a `{ _path_, Ok(PluginDescription) }` entry.
 
+## Module Development
+
+Module development is assisted by a set of macros and traits that may be used to define a compliant plugin that can be loaded by the core application. These types and utilities must be made available to the user through a separate `webscale_plugin` library crate that is also a dependency of the core application. This API will be versioned independently of the core application in order to provide plugin developers some degree of stable compatibility. This also requires the `PluginDescription` returned by the plugin to report the API version it was compiled against.
+
+
 ## Module Configuration
 The application should support extensible configuration of both core functionality and that of plugins loaded after startup. The widely adopted TOML configuration language should allow for this. An example configuration file may look like this:
 
