@@ -9,7 +9,9 @@ The core application would scan a predictable (or configurable) directory locati
 * Scan the location for a platform-specific dynamic library file. If one is found, proceed to the next step. If many are found, accept the first value in the set. If none are found, add `{ _path_, Err(_reason_) }` to the plugin registry index where _reason_ is a proper `Error` describing why the plugin loading failed.
     
 * Attempt to load the dynamic library using [libloading](http://nagisa.github.io/rust_libloading/libloading/index.html) and retrieve plugin description from the `description` callback defined therein. This description function should return a `PluginDescription` object defining the plugin name, version and the location of its initialization function [NOTE: It may be useful to include other debug information here, as well].
+
 * Once the plugin module has been loaded and we have a reference to the plugin description, we can call the plugin module's `init` function passing a `Toml::Table` object representing the local configuration table of the plugin. This function is expected to return an object implementing the `Plugin` trait and the various lifecycle functions described therein. 
+
 * Our final step is to associate this `Plugin` object by name in the plugin registry for easy retrieval and dynamic dispatch. An entry in this data structure takes the form `{ _name_, Plugin }`. We must also set the status of the plugin loading process in our registry index by adding a `{ _path_, Ok(PluginDescription) }` entry.
 
 ## Module Configuration
